@@ -12,6 +12,18 @@ For a folder install, unzip the archive and copy [`pcb-design-guidelines/`](pcb-
 
 The [release notes](RELEASE.md) include the ZIP's SHA-256 checksum.
 
+## Start with a project overview
+
+To find the most useful guidance for your board, say
+
+> Ask me PCB overview questions for this project.
+
+The agent asks up to [12 short questions](pcb-design-guidelines/references/project-overview.md#questions) and skips what you've already covered. Answer in one paragraph or by number. Estimates are fine, and you can skip anything. Up to three follow-ups may help narrow the topic or clarify a safety issue.
+
+You'll get a summary, suggested topics and any important gaps. The overview is optional. You can ask a layout question or request a review directly.
+
+To reuse your answers, ask the agent to save the overview as `PCB_PROJECT_CONTEXT.md` in your project root. Future sessions with access to the file can use it as background. Check for confidential details before sharing or committing it.
+
 ## Ask a layout question
 
 Describe the choice you're facing and what's getting in the way.

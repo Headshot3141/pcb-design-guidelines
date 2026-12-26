@@ -1,4 +1,4 @@
-# PCB Design Guidelines v1.0.4
+# PCB Design Guidelines v1.1.0
 
 26 December 2026 · [Skill guide](pcb-design-guidelines/SKILL.md) · [Rule index](RULES.md)
 
@@ -10,10 +10,10 @@ Copy the [pcb-design-guidelines folder](pcb-design-guidelines/) into your host�
 
 ## Changes
 
-- Reviews now distinguish missing limits from related methods. For example, a general pair-skew calculation cannot establish USB 3.2 compliance.
-- The [index](RULES.md) links each rule ID to its heading in the rendered references. The skill retains its raw Markdown search markers.
-- Shorter examples and a direct route for bypass capacitor placement reduce reading for focused questions.
-- Updated guidance covers DC bias, fabrication quotes, panel openings, legend printing, test fixtures and missing units in solder fatigue models.
+- Say “Ask me PCB overview questions for this project.” The [optional questionnaire](pcb-design-guidelines/references/project-overview.md#questions) has 12 prompts and up to three follow-ups. Answer in your own words or skip any question.
+- The overview suggests where to start and explains which details affect that choice. Ask what the skill can do to find the prompt. Focused questions and reviews still work directly.
+- Ask to save the overview as `PCB_PROJECT_CONTEXT.md` in your project root. Future sessions with access can reuse it as background. Reviews still require evidence for the current revision.
+- The 41 technical references and their 1,433 rules are unchanged.
 
 ## Using the skill
 
@@ -25,10 +25,10 @@ See [coverage gaps](pcb-design-guidelines/SKILL.md#coverage-gaps) for other limi
 
 ## Archive integrity
 
-The archive contains 42 Markdown files under `pcb-design-guidelines/`. Its size is 811,474 bytes.
+The archive contains 43 Markdown files under `pcb-design-guidelines/`. Its size is 814,842 bytes.
 
 SHA-256 for `pcb-design-guidelines.zip`
 
 ```text
-EDA7066C21A9D9BF2D863D1E95D826489A35FECB5FBFDDB285D7FA02D86AF2DD
+FD6BA370651987B4EBB13569E664940F124A5AA53933A2C98BE4FF80B625765D
 ```

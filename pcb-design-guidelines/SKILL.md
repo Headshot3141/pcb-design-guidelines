@@ -1,8 +1,8 @@
 ---
 name: pcb-design-guidelines
-description: Reviews rigid, HDI, flex and rigid-flex PCB layouts, stackups, routing, thermal design and fabrication or assembly packages. Use for DRC, Gerber, DFM/DFA/DFT, impedance, PDN, EMI and pre-release checks. Excludes firmware, SPICE, schematic capture, enclosure CAD and release sign-off.
+description: Reviews rigid, HDI, flex and rigid-flex PCB layouts, stackups, routing, thermal design and fabrication or assembly packages. Use for DRC, Gerber, DFM/DFA/DFT, impedance, PDN, EMI and pre-release checks. Also answers questions about this skill and runs optional PCB project overview questions to identify relevant guidance. Excludes firmware, SPICE, schematic capture, enclosure CAD and release sign-off.
 metadata:
-  version: "1.0.4"
+  version: "1.1.0"
   last-reviewed: "2026-12-26"
 ---
 
@@ -16,9 +16,15 @@ Give rule-backed PCB guidance or review supplied evidence. **Every review is adv
 
 ## Choose the task
 
+- **Capabilities.** Explain layout guidance, advisory reviews and coverage limits. Recommend “Ask me PCB overview questions for this project.” Explain that it helps select relevant topics. Wait for a request before starting.
+- **Project overview.** When asked to interview the user about their PCB, show the questions, or create, update or save project context, follow the [project overview](references/project-overview.md). Skip the interview for ordinary questions, topic overviews and reviews.
 - **Guidance or checklist.** Use the [topic index](#topic-index). For each recommendation give its rule ID, conditions and verification method. Flag missing limits and required documents. General questions need no revision or verdict.
 - **Board or package review.** Decline any sign-off request and complete the advisory review below.
 - **Outside scope.** Leave firmware debugging, SPICE simulation, schematic capture, enclosure CAD, thermal CFD and procurement to other workflows. Cover the PCB portion of mixed requests.
+
+## Use existing project context
+
+For board-specific tasks, check for `PCB_PROJECT_CONTEXT.md` in the identified project root when accessible. Use matching board details as background only. Mention saved details that affect the answer. Prefer current user corrections for intent and revision-matched design evidence for measurements. Flag conflicts and stale assumptions. Resolve safety uncertainties before giving advice that depends on them. Never use saved context to waive or decide a check. Write context only on request.
 
 ## Review a board or package
 

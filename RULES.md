@@ -1,6 +1,6 @@
 # PCB rule index
 
-Version 1.0.4 · 1,433 rules · [Skill guide](pcb-design-guidelines/SKILL.md)
+Version 1.1.0 · 1,433 rules · [Skill guide](pcb-design-guidelines/SKILL.md)
 
 Find an ID such as `CLR-14` on this page or choose a prefix. Each rule links to its full text, including conditions and exceptions.
 
