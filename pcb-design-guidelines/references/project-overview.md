@@ -1,55 +1,61 @@
 # PCB project overview
 
-Use this optional interview to help the user choose a starting point. An overview alone has no review verdict. If the user only wants to see the template, show the questions and stop. For a save request, go directly to [saving](#save-or-update-on-request).
+Help the user describe the project and find a starting point. An overview is optional and gives no review verdict. If asked only for the template, show [the questions](#questions) and stop. For a save request, go directly to [saving](#save-or-update-on-request).
 
 ## Run the interview
 
-- Briefly summarize what is already known about this board from the conversation and authorized inputs. Send the remaining questions together in the groups below. Accept free text in any order. Follow requests for the full list or one question at a time.
-- For updates, incorporate the stated changes and ask only about consequential unknowns introduced by the change. Do not restart the interview.
-- Use **at most 15 questions total** across all turns. After the initial questions, ask up to three clarifications in one batch only if answers could change topic selection or resolve a safety issue. Examples in the prompts are optional. Do not turn them into separate questions.
-- Accept partial answers. Never repeat skipped questions. While the user is still answering, a newly disclosed hazard may warrant one of the three follow-ups. Keep skipped, unknown, undecided and user-reported “N/A” distinct. None rules out a check.
-- **“Skip the rest” or any request to end the interview stops all questions immediately**, including safety follow-ups. Summarize what is known, flag open risks and withhold advice that depends on missing details. Do not ask for confirmation.
+Follow [Guide the user](../SKILL.md#guide-the-user). Draft a short description first from what the user said and what you can extract from matching records and authorized files. If all you know is that they want to make a board, start with its purpose.
+
+- Draw from the questions below only where an answer would change the next step. Skip what you already know. Ask one small everyday question at a time by default, explain why, and accept partial answers in any order. Show the full list together only on request.
+- Update the draft after each answer. As soon as you can give a useful starting point, do so and stop prompting. A change to the project updates the relevant details without restarting the interview.
+- Use **at most 15 questions total** across the overview, including **at most three clarifications** within that total. Count file requests too. Examples are optional cues. Never turn the list into a sequence to finish.
+- Preserve unknown, undecided, skipped and user-reported “N/A” separately. Never pursue a skip. “Skip the rest” ends every prompt including safety questions and requests for documents. Summarize known facts and risks without confirmation. Withhold advice that depends on open safety issues. Stop altogether if requested.
 
 ## Questions
 
-> Short answers are fine. Reply in your own words or by number. Estimates are welcome. Skip anything you like, or say “unknown,” “undecided,” or “N/A.”
+> Answer in your own words, in any order. A rough idea or sketch is welcome. Technical details are optional. Skip anything, or say “unknown,” “undecided” or “N/A.”
 
 ### The board and its purpose
 
-1. What does this board do in the product? Include its name and revision if you know them.
-2. How far along is the design? You can mention any schematic, layout, stackup, design rule check report or prototype you already have.
-3. What kind of board are you designing? Useful details include rigid, flex, rigid-flex, HDI, size, layers, stackup and copper weight.
-4. Does the design involve mains, hazardous voltages or circuits that must stay electrically isolated?
+1. What would you like the board to do?
+2. What do you have so far? A sketch, a circuit diagram or an early board all count.
+3. What does the board need to fit into?
+4. Will it connect to wall power, carry dangerous voltages or have parts that must stay electrically separate?
 
-### Power, components and signals
+### Power, parts and connections
 
-5. How is the board powered and what does it drive? Useful details include normal and maximum voltages, steady and peak currents, converters and motor loads.
-6. Which components or modules shape the layout? Mention any fine-pitch packages, BGAs or parts that run hot.
-7. Which interfaces, clocks or fast signals matter? Flag any that leave the board through cables or connectors. Add data rates, edge times or impedance targets if known.
-8. Which circuits are sensitive to noise or interference? Examples include sensors, precision analog inputs and radios.
+5. What powers the board and what will it run?
+6. Are there any parts you already know you want to use?
+7. What needs to plug in or communicate with it?
+8. Is anything especially sensitive to interference, like a sensor or radio?
 
-### Operating conditions and constraints
+### Where it will be used and built
 
-9. Where will the board operate? Mention any heat, cooling, moisture, vibration or other environmental concerns.
-10. What physical constraints affect the layout? Examples include bends, enclosure space, connector locations, mounting points and height limits.
-11. What fabrication, assembly or test constraints do you know about? Supplier limits, production volume and cost targets can help.
-12. What matters most for this project? Include any standards, reliability goals, known concerns or decisions you want help with first.
+9. What will it be like where the board runs? Heat, moisture or vibration can matter.
+10. Does anything need to sit in a particular spot, like a port or a mounting hole?
+11. What do you already know about how the board will be made or tested?
+12. What would you most like help deciding first?
+
+## Notes for the agent
+
+Read available labels and files for the board name, revision, stage, dimensions, bends, layer arrangement, copper weight, process, supplier, volume and cost constraints. Look for voltage range, loads, heat sources, sensitive circuits, edge times, impedance targets and applicable standards when they matter. These details are optional for the user. Never hand them this list as homework.
 
 ## Return a short overview
 
-Use the [topic index](../SKILL.md#topic-index) and [coverage gaps](../SKILL.md#coverage-gaps). Save rule lookups and engineering limits for a specific guidance or review request. Aim for one screen and skip any confirmation round.
+Lead with any safety issues. Follow [clearance and creepage](clearance-creepage-and-spacing.md) first for mains, hazardous voltage or isolation. Never infer isolation needs or safe spacing from nominal voltage. Otherwise start with the board's purpose, stage and priorities. Distinguish reported facts from estimates, assumptions, conflicts and open questions.
 
-- **Board and goal.** Summarize the board, revision if known, stage, main concern and constraints. Distinguish estimates, assumptions and conflicting details from stated facts.
-- **Safety.** Put clearance and creepage first for mains, hazardous voltage or isolation. Flag missing or conflicting safety details prominently. Never infer isolation requirements or safe spacing from nominal voltage alone. Follow the [safety instructions](../SKILL.md#pcb-design-guidelines) before giving technical advice.
-- **Where to start.** Suggest one to three topics in plain language when there is enough context. Tie each to an answer. Mention later work only when useful. Reconsider priorities for each new task and cover every requested review area.
-- **Gaps and next step.** Name consequential unknowns, limited or absent guidance and the documents needed. End with one useful next step.
+Use the [topic index](../SKILL.md#topic-index) and [coverage gaps](../SKILL.md#coverage-gaps) to suggest one to three useful topics when possible. Explain each in the user's terms, name consequential gaps and needed sources and end with one next step. Reconsider priorities for new tasks. Look up specific rules when giving technical advice and cover all requested areas in a review.
 
-For example, a motor controller described as “48 V, 15 A, CAN FD” leaves the maximum bus voltage during regeneration, isolation and the current path unresolved. Record unanswered details as open gaps without asking again. Trace sizing for steady DC cannot size switched motor phases. Motor guidance is limited and CAN FD rules are absent. Point to the driver and transceiver guides and the governing interface specification.
+**Example**
+
+> **User** — I'm new to layout. I'm making a temperature logger.
+>
+> **Agent** — The first decision is where the sensor needs to sit. What do you want to measure the temperature of?
+>
+> **User** — The air outside the box. I haven't picked a sensor.
+>
+> **Agent** — The logger needs to measure outside air. Start by reserving a place for the sensor to reach that air. An opening could keep everything on one board. A cable gives you more freedom to keep the sensor away from heat inside the box. We can leave the part number open.
 
 ## Save or update on request
 
-Keep answers in the conversation by default. On an explicit request to write the file, use the existing overview. If none exists, save the known facts and gaps and offer the questionnaire without starting it. If there are no board details at all, explain what is missing and offer the questionnaire instead of writing an empty file.
-
-Name the destination and create or update `PCB_PROJECT_CONTEXT.md` in the user's project root. Preserve unrelated text and other boards. Keep project data out of the installed skill. Do not commit automatically. Flag the risk of sharing confidential details in a shared project.
-
-Include the board name and revision if known, date updated, design stage, goals, stated constraints, estimates and open questions. Label suggested topics as provisional. If writing is unavailable, provide copyable Markdown. Future sessions need access to the file to [reuse it](../SKILL.md#use-existing-project-context).
+Follow the [shared save safeguards](../SKILL.md#save-only-on-request). For an explicit overview save use `PCB_PROJECT_CONTEXT.md`. Include board, revision if known, update date, stage, goals, reported facts, estimates, open questions and skips. Mark suggested topics provisional. Reference separately recorded design criteria instead of copying them. If there are no board details, explain what's missing and leave the file unwritten. Future sessions need access to [reuse the record](../SKILL.md#use-existing-project-context).
